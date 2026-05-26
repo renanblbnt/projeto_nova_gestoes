@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// rota padrão login
 $route = $_GET['route'] ?? 'login';
 
 switch ($route) {
@@ -36,7 +37,7 @@ switch ($route) {
         $controller = new App\Controllers\AuthController();
         $controller->logout();
         break;
-
+    //rotas inexistentes ou manipuladas redirecionam para o login
     default:
         header('Location: index.php?route=login');
         exit;

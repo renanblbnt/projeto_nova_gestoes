@@ -1,7 +1,6 @@
 <?php
 
 spl_autoload_register(function ($class) {
-    // Transforma o namespace 'App\Controllers\AuthController' em 'src/Controllers/AuthController.php'
     $prefix = 'App\\';
     $base_dir = __DIR__ . '/';
 

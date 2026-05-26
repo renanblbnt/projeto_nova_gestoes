@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const errorDiv = document.getElementById('front-error');
 
+    // previnir erros de script caso a pagina nao tenha esse form
     if (!cpfInput || !dataNascInput || !loginForm || !errorDiv) return;
 
     // validação cpf
@@ -24,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.target.value = value;
     });
 
-    // Validações antes de enviar para o back
+    // Validações antes de enviar para o back, reduzindo requisições desnecessarioas 
     loginForm.addEventListener('submit', (e) => {
         const cpfLimpo = cpfInput.value.replace(/\D/g, '');
         let mensagensErro = [];
